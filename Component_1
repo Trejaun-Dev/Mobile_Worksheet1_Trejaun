@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Component_1</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white p-6">
+
+    <!-- Outer division: beige color -->
+    <div class="bg-amber-50 p-6 max-w-md mx-auto rounded-lg shadow-sm">
+
+        <!-- Inner Divison : light pinks -->
+        <div class="bg-pink-100 p-4 rounded-md shadow-inner flex flex-wrap items-center gap-3">
+
+            <!-- UserName label -->
+            <label class="font-bold text-gray-800 whitespace-nowrap">
+                UserName
+            </label>
+
+            <!-- Empty text space -->
+            <input 
+                id="nameBox" 
+                type="text" 
+                class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow min-w-[120px]"
+            />
+
+            <!-- the "Click me" button -->
+            <button 
+                onclick="document.getElementById('nameBox').value = 'Trejaun Whyte'"
+                class="bg-green-500 hover:bg-green-600 text-white font-medium px-4 py-1 rounded transition whitespace-nowrap"
+            >
+                Click Me
+            </button>
+
+            <!-- "CLear me" button -->
+            <button 
+                onclick="document.getElementById('nameBox').value = ''"
+                class="bg-orange-500 hover:bg-orange-600 text-white font-medium px-4 py-1 rounded transition whitespace-nowrap"
+            >
+                Clear Me
+            </button>
+
+        </div>
+    </div>
+</body>
+</html>

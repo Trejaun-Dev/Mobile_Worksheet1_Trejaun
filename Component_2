@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Component_2</title>
+
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white p-6">
+
+    <!-- Outer divion: beige/cream cant tell really -->
+    <div class="bg-amber-50 max-w-md mx-auto p-6 rounded-lg shadow-sm">
+
+        <!-- inner Division : light pink -->
+        <div class="bg-pink-100 p-5 rounded-md shadow-inner space-y-3">
+
+            <!-- Num1 -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Num1:</label>
+                <input id="num1" type="number" placeholder="First number"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow">
+            </div>
+
+            <!-- Num2 -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Num2:</label>
+                <input id="num2" type="number" placeholder="Second number"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow">
+            </div>
+
+            <!-- Result output -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Result:</label>
+                <input id="result" type="number" readonly placeholder="Result"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow font-semibold">
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="document.getElementById('result').value = 
+                    Number(document.getElementById('num1').value) + 
+                    Number(document.getElementById('num2').value)"
+                        class="bg-green-500 hover:bg-green-600 text-white font-medium px-4 py-1 rounded transition flex-grow min-w-[80px]">
+                    ADD
+                </button>
+                <button onclick="document.getElementById('result').value = 
+                    Number(document.getElementById('num1').value) - 
+                    Number(document.getElementById('num2').value)"
+                        class="bg-orange-500 hover:bg-orange-600 text-white font-medium px-4 py-1 rounded transition flex-grow min-w-[80px]">
+                    SUB
+                </button>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

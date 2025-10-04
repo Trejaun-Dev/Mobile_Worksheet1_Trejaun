@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Component_4</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white p-6">
+
+    <!-- Outer Division: beige -->
+    <div class="bg-amber-50 max-w-md mx-auto p-6 rounded-lg shadow-sm">
+
+        <!-- Inner Division color: light pink -->
+        <div class="bg-pink-100 p-5 rounded-md shadow-inner space-y-4">
+
+            <!-- Input space 1: length -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Length:</label>
+                <input id="length" type="number" placeholder="Length"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow"
+                       oninput="calculateArea()">
+            </div>
+
+            <!-- input space 2: width -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Width:</label>
+                <input id="width" type="number" placeholder="Width"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow"
+                       oninput="calculateArea()">
+            </div>
+
+            <!-- Result space -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Result:</label>
+                <input id="result" type="number" readonly placeholder="Area"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow font-semibold">
+            </div>
+
+            <!-- Operations section is light purple -->
+            <div class="bg-purple-100 p-4 rounded-md mt-3">
+                <h3 class="font-medium text-gray-800 mb-2">Op:</h3>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" 
+                           class="w-4 h-4 accent-blue-600"
+                           onchange="
+                               let l = Number(document.getElementById('length').value);
+                               let w = Number(document.getElementById('width').value);
+                               document.getElementById('result').value = 
+                                   this.checked ? l * w : '';
+                           ">
+                    <span class="text-gray-700">Area</span>
+                </label>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

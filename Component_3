@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Component_3</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white p-6">
+
+    <!-- Outer division: beige background -->
+    <div class="bg-amber-50 max-w-md mx-auto p-6 rounded-lg shadow-sm">
+
+        <!-- Inner divsion: light pink -->
+        <div class="bg-pink-100 p-5 rounded-md shadow-inner space-y-4">
+
+            <!-- Num1 -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Num1:</label>
+                <input id="num1" type="number" placeholder="First number"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow"
+                       oninput="calculate()">
+            </div>
+
+            <!-- Num2 -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Num2:</label>
+                <input id="num2" type="number" placeholder="Second number"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow"
+                       oninput="calculate()">
+            </div>
+
+            <!--Result output space -->
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-gray-800 min-w-[60px]">Result:</label>
+                <input id="result" type="number" readonly placeholder="Result"
+                       class="bg-blue-100 border border-blue-300 px-3 py-1 rounded flex-grow font-semibold">
+            </div>
+
+            <!-- Operations Section color: light purpla -->
+            <div class="bg-purple-100 p-4 rounded-md mt-3">
+                <h3 class="font-medium text-gray-800 mb-3">Operations:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="op" value="+" class="w-4 h-4 accent-blue-600" onchange="calculate()" checked>
+                        <span class="text-gray-700">+</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="op" value="-" class="w-4 h-4 accent-blue-600" onchange="calculate()">
+                        <span class="text-gray-700">−</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="op" value="*" class="w-4 h-4 accent-blue-600" onchange="calculate()">
+                        <span class="text-gray-700">×</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="op" value="/" class="w-4 h-4 accent-blue-600" onchange="calculate()">
+                        <span class="text-gray-700">÷</span>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- here using javascript to perform caluclation-->
+    <script>
+        function calculate() {
+            let a = Number(document.getElementById('num1').value);
+            let b = Number(document.getElementById('num2').value);
+            let op = document.querySelector('input[name=op]:checked').value;
+            let result;
+
+            switch(op) {
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+                case '/': result = a / b; break;
+            }
+
+            document.getElementById('result').value = result;
+        }
+    </script>
+
+</body>
+</html>
